@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane prefHeight="650.0" prefWidth="1000.0"
+            xmlns="http://javafx.com/javafx/17.0.12"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="org.example.lab_04.MainFrame">
+
+    <left>
+        <VBox minWidth="340.0" prefWidth="340.0" spacing="8.0"
+              style="-fx-background-color: #f4f4f4; -fx-border-color: #cccccc; -fx-border-width: 0 1 0 0;">
+            <padding>
+                <Insets top="10.0" right="10.0" bottom="10.0" left="10.0" />
+            </padding>
+
+            <Label text="Скрипт управления" style="-fx-font-size: 16px; -fx-font-weight: bold;" />
+
+            <Button maxWidth="Infinity" mnemonicParsing="false" onAction="#addCommand" text="Добавить команду" />
+            <Button maxWidth="Infinity" mnemonicParsing="false" onAction="#nextStep" text="Выполнить очередной шаг" />
+            <Button maxWidth="Infinity" mnemonicParsing="false" onAction="#resetGame" text="Сбросить игру" />
+
+            <ScrollPane fitToWidth="true" hbarPolicy="NEVER" VBox.vgrow="ALWAYS">
+                <content>
+                    <GridPane fx:id="allCommands" vgap="5.0">
+                        <padding>
+                            <Insets top="5.0" right="5.0" bottom="5.0" left="5.0" />
+                        </padding>
+                        <columnConstraints>
+                            <ColumnConstraints hgrow="ALWAYS" fillWidth="true" minWidth="10.0" />
+                        </columnConstraints>
+                    </GridPane>
+                </content>
+            </ScrollPane>
+
+            <ScrollPane fitToWidth="true" hbarPolicy="NEVER" minHeight="210.0" prefHeight="210.0">
+                <content>
+                    <VBox spacing="8.0">
+                        <padding>
+                            <Insets top="5.0" right="5.0" bottom="5.0" left="5.0" />
+                        </padding>
+
+                        <VBox spacing="3.0" style="-fx-background-color: white; -fx-border-color: #dddddd;">
+                            <padding><Insets top="8.0" right="8.0" bottom="8.0" left="8.0" /></padding>
+                            <HBox spacing="6.0">
+                                <Label text="Самая частая команда:" style="-fx-font-weight: bold;" />
+                                <Label fx:id="mostPopularLabel" style="-fx-text-fill: #2a6fdb;" />
+                            </HBox>
+                        </VBox>
+
+                        <VBox spacing="3.0" style="-fx-background-color: white; -fx-border-color: #dddddd;">
+                            <padding><Insets top="8.0" right="8.0" bottom="8.0" left="8.0" /></padding>
+                            <Label text="Частота всех команд:" style="-fx-font-weight: bold;" />
+                            <Label fx:id="commandsStatsLabel" />
+                        </VBox>
+
+                        <VBox spacing="3.0" style="-fx-background-color: white; -fx-border-color: #dddddd;">
+                            <padding><Insets top="8.0" right="8.0" bottom="8.0" left="8.0" /></padding>
+                            <Label text="Юниты в скрипте (ID):" style="-fx-font-weight: bold;" />
+                            <Label fx:id="unitsLabel" wrapText="true" />
+                        </VBox>
+
+                        <VBox spacing="3.0" style="-fx-background-color: white; -fx-border-color: #dddddd;">
+                            <padding><Insets top="8.0" right="8.0" bottom="8.0" left="8.0" /></padding>
+                            <HBox spacing="6.0">
+                                <Label text="Наличие команды 'attack':" style="-fx-font-weight: bold;" />
+                                <Label fx:id="attackLabel" />
+                            </HBox>
+                        </VBox>
+                    </VBox>
+                </content>
+            </ScrollPane>
+        </VBox>
+    </left>
+
+    <center>
+        <BorderPane>
+            <top>
+                <HBox alignment="CENTER_LEFT" spacing="20.0" style="-fx-background-color: #e6e6e6;">
+                    <padding>
+                        <Insets top="10.0" right="15.0" bottom="10.0" left="15.0" />
+                    </padding>
+                    <Label fx:id="statusLabel" text="Статус: В игре"
+                           style="-fx-text-fill: #1b7a1b; -fx-font-weight: bold;" />
+                    <Label fx:id="turnLabel" text="Ход: 1" />
+                </HBox>
+            </top>
+            <center>
+                <Pane fx:id="map" style="-fx-background-color: white;" />
+            </center>
+        </BorderPane>
+    </center>
+</BorderPane>

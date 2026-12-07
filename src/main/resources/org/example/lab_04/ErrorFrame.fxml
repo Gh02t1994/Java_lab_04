@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+
+<AnchorPane prefHeight="130.0" prefWidth="400.0" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.example.lab_04.ErrorFrameController">
+    <children>
+        <Label fx:id="errorText" layoutX="14.0" layoutY="14.0" prefHeight="60.0" prefWidth="372.0" style="-fx-text-fill: red;" wrapText="true">
+         <font>
+            <Font size="20.0" />
+         </font></Label>
+        <Button layoutX="160.0" layoutY="85.0" mnemonicParsing="false" onAction="#ok" prefHeight="25.0" prefWidth="80.0" text="OK" />
+    </children>
+</AnchorPane>

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<AnchorPane prefHeight="82.0" prefWidth="520.0" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.example.lab_04.AddCommandFrameController">
+    <children>
+        <Label layoutX="14.0" layoutY="28.0" prefHeight="25.0" prefWidth="56.0" text="Команда" />
+        <TextField fx:id="command_str" layoutX="80.0" layoutY="28.0" prefHeight="25.0" prefWidth="331.0" text="initMap 10 10" />
+        <Button layoutX="421.0" layoutY="10.0" mnemonicParsing="false" onAction="#ok" prefHeight="58.0" prefWidth="79.0" text="Добавить" />
+    </children>
+</AnchorPane>
