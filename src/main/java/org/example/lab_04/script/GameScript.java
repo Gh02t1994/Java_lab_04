@@ -101,6 +101,10 @@ public class GameScript implements Iterable<Command>{
                 .collect(Collectors.toList());
     }
 
+    public void clear() {
+        commands.clear();
+    }
+
     @Override
     public Iterator<Command> iterator() {
         return commands.iterator();

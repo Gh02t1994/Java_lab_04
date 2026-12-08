@@ -42,27 +42,33 @@ public class MainFrame implements IObserver {
     @FXML
     Pane map;
 
-    int cell = 40;
+    int cell = 50;
 
     Model model;
-    Parser parser = new Parser();
-    GameEngine engine;
-    int currentIndex = 0;
 
     @FXML
     public void initialize() {
-        model = BModel.build();
-
-        engine = new GameEngine();
-        engine.getCondition().getEventManager().subscribe(new ConsoleLog());
-        currentIndex = 0;
-
-        model.addObserver(this);
-
         Rectangle clip = new Rectangle();
         clip.widthProperty().bind(map.widthProperty());
         clip.heightProperty().bind(map.heightProperty());
         map.setClip(clip);
+
+        model = BModel.build();
+        model.addObserver(this);
+    }
+
+    @FXML
+    void nextStep() {
+        try {
+            model.nextStep();
+        } catch (Exception e) {
+            showError("Ошибка: " + e.getMessage());
+        }
+    }
+
+    @FXML
+    void resetGame() {
+        model.resetGame();
     }
 
     @FXML
@@ -77,33 +83,12 @@ public class MainFrame implements IObserver {
 
             AddCommandFrameController frame = loader.getController();
             String text = frame.getText();
+            if (text == null) return;
 
             model.addCommand(text);
         } catch (Exception e) {
             showError("Ошибка: " + e.getMessage());
         }
-    }
-
-    @FXML
-    void nextStep() {
-        GameScript script = model.getGameScript();
-        if (currentIndex >= script.size()) {
-            System.out.println("Скрипт выполнен");
-            return;
-        }
-        try {
-            engine.exec(script.get(currentIndex));
-        } catch (Exception e) {
-            showError("Ошибка: " + e.getMessage());
-        }
-        currentIndex++;
-        event(model);
-    }
-
-    @FXML
-    void resetGame() {
-        initialize();
-        event(model);
     }
 
     @Override
@@ -117,7 +102,7 @@ public class MainFrame implements IObserver {
                 AnchorPane pane = fxmlLoader.load();
                 CommandController pc = fxmlLoader.getController();
                 pc.setCommand(command);
-                pc.setCurrent(index == currentIndex);
+                pc.setCurrent(index == model.getCurrentIndex());
                 allCommands.addColumn(0, pane);
             } catch (IOException e) {
                 throw new RuntimeException(e);
@@ -130,12 +115,12 @@ public class MainFrame implements IObserver {
     }
 
     void showStatus() {
-        if (engine.getCondition().isStarted()) {
+        if (model.getCondition().isStarted()) {
             statusLabel.setText("Статус: В игре");
         } else {
             statusLabel.setText("Статус: Не начата");
         }
-        turnLabel.setText("Ход: " + engine.getCondition().getCurrentPlayer());
+        turnLabel.setText("Ход: " + model.getCondition().getCurrentPlayer());
     }
 
     void showStats(Model model) {
@@ -168,7 +153,7 @@ public class MainFrame implements IObserver {
 
     void showMap() {
         map.getChildren().clear();
-        GameCond condition = engine.getCondition();
+        GameCond condition = model.getCondition();
         if (condition.getMap() == null) {
             return;
         }
